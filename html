@@ -1,0 +1,90 @@
+ <!DOCTYPE html>
+ <html>
+ <head>
+    <title>Mini Project - Data Store</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f4f4;
+        }
+        .container {
+            width: 400px;
+            margin: 50px auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 5px;
+        }
+        input, button {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0;
+        }
+        button {
+            background: #007BFF;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        table {
+            width: 100%;
+            margin-top: 10px;
+            border-collapse: collapse;
+        }
+        table, th, td {
+            border: 1px solid #000;
+            text-align: center;
+        }
+    </style>
+ </head>
+ <body>
+ <div class="container">
+    <h2>User Data Store</h2>
+    <input type="text" id="name" placeholder="Enter Name">
+    <input type="email" id="email" placeholder="Enter Email">
+    <input type="text" id="course" placeholder="Enter Course">
+    <button onclick="saveData()">Save Data</button>
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+ <th>Course</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="data"></tbody>
+    </table>
+ </div>
+ <script>
+    function saveData() {
+        let name = document.getElementById("name").value;
+        let email = document.getElementById("email").value;
+        let course = document.getElementById("course").value;
+        let users = JSON.parse(localStorage.getItem("users")) || [];
+        users.push({name, email, course});
+        localStorage.setItem("users", JSON.stringify(users));
+        displayData();
+    }
+    function displayData() {
+        let users = JSON.parse(localStorage.getItem("users")) || [];
+        let rows = "";
+        users.forEach((user, index) => {
+            rows += `<tr>
+                        <td>${user.name}</td>
+                        <td>${user.email}</td>
+                        <td>${user.course}</td>
+                        <td><button onclick="deleteData(${index})">Delete</button></td>
+                     </tr>`;
+        });
+        document.getElementById("data").innerHTML = rows;
+    }
+    function deleteData(index) {
+        let users = JSON.parse(localStorage.getItem("users"));
+        users.splice(index, 1);
+        localStorage.setItem("users", JSON.stringify(users));
+        displayData();
+    }
+    window.onload = displayData;
+ </script>
+ </body>
+ </html>
